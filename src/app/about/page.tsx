@@ -1,43 +1,59 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { IMG } from "@/lib/content";
-import { PageHero } from "@/components/page-hero";
-import { CTA } from "@/components/ui";
+import { GUARANTEES, IMG } from "@/lib/content";
+import { Icon } from "@/components/icons";
+import { CtaBand, PageHero } from "@/components/sections";
+import { Heading } from "@/components/ui";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = { title: "About Us", description: "Nexora Labs is a product studio of designers and engineers building apps, web platforms and AI tools." };
 
-const VALUES = [
-  ["Craft", "We sweat the details — performance, accessibility and the tiny interactions that make products feel good."],
-  ["Candour", "Honest estimates, honest trade-offs and early warnings. No surprises at the end of a sprint."],
-  ["Ownership", "We think like product owners and care about your users, metrics and long-term success."],
-  ["Curiosity", "New platforms, new AI models, new patterns — we keep learning so your product stays ahead."],
+const VALUES: [string, string, "users" | "shield" | "spark" | "chat"][] = [
+  ["Client-first", "We measure success by your business results, not lines of code.", "users"],
+  ["Radical transparency", "Shared boards, weekly demos and honest estimates — always.", "chat"],
+  ["Craft & quality", "Clean architecture, automated tests and pixel-perfect interfaces.", "spark"],
+  ["Long-term partners", "Most clients stay with us long after their first launch.", "shield"],
 ];
 
 export default function About() {
   return (
     <>
-      <PageHero eyebrow="About us" title={<>Small studio. <span className="text-gradient">Big ambitions.</span></>} subtitle="Nexora Labs is a team of designers and engineers who build digital products for startups and growing businesses." />
-      <div className="mx-auto grid max-w-7xl gap-5 px-4 sm:grid-cols-3">
-        {[IMG.team, IMG.office, IMG.coworking].map((src, i) => (
-          <div key={src} className={`relative overflow-hidden rounded-[2rem] border border-white/10 ${i === 1 ? "aspect-[3/4] sm:mt-12" : "aspect-[3/4]"}`}>
-            <Image src={src} alt="" fill sizes="(max-width: 640px) 100vw, 400px" className="object-cover" />
+      <PageHero eyebrow="About us" title={<>A product team you&apos;ll <span className="text-gradient">love working with</span></>} subtitle="Nexora Labs is a studio of designers and engineers who help startups and businesses turn ideas into products that customers use every day." />
+      <section className="mx-auto grid max-w-7xl gap-5 px-5 sm:grid-cols-3">
+        {[IMG.team, IMG.office, IMG.pair].map((src, i) => (
+          <div key={src} className={`relative aspect-[3/4] overflow-hidden rounded-[2rem] shadow-card ${i === 1 ? "sm:mt-14" : ""}`}>
+            <Image src={src} alt="" fill sizes="(max-width: 640px) 100vw, 420px" className="object-cover" />
           </div>
         ))}
-      </div>
-      <section className="mx-auto max-w-4xl px-4 py-24 text-center">
-        <p className="font-display text-2xl leading-relaxed text-white/80 sm:text-3xl">
-          We started Nexora because great ideas deserve better than slow agencies and half-finished code. Our mission is simple: <span className="text-gradient">ship products people love, quickly and properly.</span>
+      </section>
+      <section className="mx-auto max-w-4xl px-5 py-24 text-center">
+        <p className="font-display text-2xl leading-relaxed font-bold text-ink sm:text-3xl">
+          We started Nexora because great ideas deserve better than missed deadlines and half-finished code. Our promise is simple: <span className="text-gradient">clear plans, honest prices and products people love.</span>
         </p>
       </section>
-      <section className="mx-auto grid max-w-7xl gap-5 px-4 sm:grid-cols-2 lg:grid-cols-4">
-        {VALUES.map(([t, b]) => (
-          <div key={t} className="rounded-3xl border border-white/10 bg-white/[0.03] p-7">
-            <h3 className="font-display text-xl font-bold">{t}</h3>
-            <p className="mt-2 text-sm text-white/60">{b}</p>
+      <section className="bg-soft py-24">
+        <div className="mx-auto max-w-7xl px-5">
+          <Heading center eyebrow="Our values" title="What we stand for" />
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {VALUES.map(([t, b, icon]) => (
+              <div key={t} className="rounded-3xl border border-line bg-white p-7 shadow-card">
+                <span className="flex size-12 items-center justify-center rounded-2xl bg-coral-50 text-coral-500"><Icon name={icon} /></span>
+                <div className="mt-5 font-display text-lg font-bold">{t}</div>
+                <p className="mt-1 text-sm text-body">{b}</p>
+              </div>
+            ))}
           </div>
-        ))}
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {GUARANTEES.map(([t, b]) => (
+              <div key={t} className="rounded-3xl bg-navy-900 p-7 text-white">
+                <Icon name="shield" className="size-6 text-coral-400" />
+                <div className="mt-4 font-display font-bold">{t}</div>
+                <p className="mt-1 text-sm text-white/65">{b}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
-      <CTA />
+      <CtaBand />
     </>
   );
 }

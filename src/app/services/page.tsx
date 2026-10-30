@@ -1,36 +1,33 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { IMG, SERVICES } from "@/lib/content";
-import { PageHero } from "@/components/page-hero";
-import { Arrow, ButtonLink, CTA, Check } from "@/components/ui";
+import { INDUSTRIES, SERVICES } from "@/lib/content";
+import { Icon } from "@/components/icons";
+import { Reveal } from "@/components/reveal";
+import { CtaBand, PageHero, ServiceCard } from "@/components/sections";
+import { Arrow, Button, Heading } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Services" };
-const PICS = [IMG.laptop, IMG.dashboard, IMG.codeDark, IMG.design, IMG.office, IMG.focus];
+export const metadata: Metadata = { title: "Services", description: "Mobile app, web, AI, UI/UX, e-commerce and MVP development services." };
 
 export default function Services() {
   return (
     <>
-      <PageHero eyebrow="Services" title={<>Everything you need to <span className="text-gradient">ship</span></>} subtitle="Pick a single service or bring us in as your complete product team." />
-      <div className="mx-auto max-w-7xl space-y-24 px-4 py-12">
-        {SERVICES.map((s, i) => (
-          <section key={s.slug} id={s.slug} className="grid scroll-mt-28 items-center gap-10 lg:grid-cols-2">
-            <div className={i % 2 ? "lg:order-2" : ""}>
-              <span className={`inline-block rounded-full bg-gradient-to-r ${s.accent} px-3 py-1 text-xs font-bold`}>0{i + 1}</span>
-              <h2 className="mt-4 font-display text-3xl font-bold sm:text-4xl">{s.title}</h2>
-              <p className="mt-4 text-lg text-white/60">{s.short}</p>
-              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                {s.points.map((p) => <li key={p} className="flex items-center gap-2 text-white/80"><Check /> {p}</li>)}
-              </ul>
-              <ButtonLink href="/contact" variant="ghost" className="mt-8">Discuss your project <Arrow /></ButtonLink>
+      <PageHero eyebrow="Services" title={<>Full-cycle product <span className="text-gradient">development</span></>} subtitle="Strategy, design, engineering and growth — pick one service or get a complete product team.">
+        <div className="mt-8 flex flex-wrap justify-center gap-3"><Button href="/contact" size="lg">Get a free quote <Arrow /></Button><Button href="/estimate" size="lg" variant="outline">Estimate cost</Button></div>
+      </PageHero>
+      <section className="mx-auto grid max-w-7xl gap-6 px-5 py-10 sm:grid-cols-2 lg:grid-cols-3">
+        {SERVICES.map((s, i) => <Reveal key={s.slug} delay={(i % 3) * 90}><ServiceCard s={s} /></Reveal>)}
+      </section>
+      <section className="mx-auto max-w-7xl px-5 py-20">
+        <Reveal><Heading center eyebrow="Industries" title="Built for your industry" /></Reveal>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {INDUSTRIES.map((x) => (
+            <div key={x.name} className="flex items-center gap-4 rounded-2xl border border-line bg-white p-5 shadow-card">
+              <span className="flex size-12 items-center justify-center rounded-xl bg-coral-50 text-coral-500"><Icon name={x.icon} /></span>
+              <div><div className="font-display font-bold">{x.name}</div><div className="text-sm text-body">{x.text}</div></div>
             </div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-white/10">
-              <Image src={PICS[i]!} alt="" fill sizes="(max-width: 1024px) 100vw, 600px" className="object-cover" />
-              <div className={`absolute inset-0 bg-gradient-to-tr ${s.accent} opacity-20 mix-blend-overlay`} />
-            </div>
-          </section>
-        ))}
-      </div>
-      <CTA />
+          ))}
+        </div>
+      </section>
+      <CtaBand />
     </>
   );
 }
