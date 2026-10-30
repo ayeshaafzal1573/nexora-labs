@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { submitQuote } from "@/actions/quote";
-import { ESTIMATOR, SERVICES } from "@/lib/content";
+import { SERVICES } from "@/lib/content";
 import { calculateEstimate, money } from "@/lib/estimate";
 import { Icon } from "@/components/icons";
 import { cn } from "@/components/ui";
@@ -33,7 +33,9 @@ export function QuoteForm() {
     ? calculateEstimate({ platform: fromEstimator, features: (params.get("features") ?? "").split(",").filter(Boolean), design: params.get("design") ?? "custom", timeline: params.get("timeline") ?? "standard" })
     : null;
   const estimateText = estimate ? `${estimate.platform.label}, ${estimate.features.map((f) => f.label).join(", ") || "core features"} — ${money(estimate.low)}–${money(estimate.high)}` : "";
-  const initialService = params.get("service") ?? (fromEstimator ? (ESTIMATOR.platforms.find((p) => p.id === fromEstimator)?.label ?? "") : "");
+  // Map the estimator's platform choice onto one of the service names so it isn't listed twice.
+  const PLATFORM_SERVICE: Record<string, string> = { web: "web-development", mobile: "mobile-app-development", both: "mobile-app-development", ai: "ai-development", store: "ecommerce-development" };
+  const initialService = params.get("service") ?? (fromEstimator ? (SERVICES.find((s) => s.slug === PLATFORM_SERVICE[fromEstimator])?.title ?? "") : "");
 
   const [step, setStep] = useState(0);
   const [service, setService] = useState(initialService || SERVICES[0]!.title);
