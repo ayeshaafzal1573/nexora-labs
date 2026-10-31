@@ -1,51 +1,58 @@
 @import "tailwindcss";
 
 /*
- * Brand palette: deep navy for trust, electric blue for expertise and a warm coral
- * reserved for calls-to-action so the next step always stands out.
+ * The whole palette is derived from three colours set in src/config/brand.ts
+ * (--brand, --accent, --dark are injected by the root layout). Class names stay
+ * the same — brand-*, coral-* (accent) and navy-* (dark) — whatever colours you pick.
  */
+:root {
+  --brand: #3d63ff;
+  --accent: #ff6a2c;
+  --dark: #0a1633;
+}
+
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
 
-  --color-navy-950: #050d24;
-  --color-navy-900: #0a1633;
-  --color-navy-800: #12224a;
-  --color-navy-700: #1c3166;
-  --color-brand-50: #eef3ff;
-  --color-brand-100: #dfe8ff;
-  --color-brand-200: #c2d3ff;
-  --color-brand-400: #6b8cff;
-  --color-brand-500: #3d63ff;
-  --color-brand-600: #2747e6;
-  --color-brand-700: #1d36b8;
-  --color-coral-50: #fff3ec;
-  --color-coral-100: #ffe3d3;
-  --color-coral-400: #ff8a5b;
-  --color-coral-500: #ff6a2c;
-  --color-coral-600: #ec5212;
-  --color-ink: #0a1633;
-  --color-body: #4b5878;
-  --color-line: #e5e9f2;
-  --color-soft: #f5f7fc;
+  --color-navy-950: color-mix(in oklab, var(--dark) 82%, black);
+  --color-navy-900: var(--dark);
+  --color-navy-800: color-mix(in oklab, var(--dark) 88%, white);
+  --color-navy-700: color-mix(in oklab, var(--dark) 76%, white);
+  --color-brand-50: color-mix(in oklab, var(--brand) 7%, white);
+  --color-brand-100: color-mix(in oklab, var(--brand) 14%, white);
+  --color-brand-200: color-mix(in oklab, var(--brand) 28%, white);
+  --color-brand-400: color-mix(in oklab, var(--brand) 75%, white);
+  --color-brand-500: var(--brand);
+  --color-brand-600: color-mix(in oklab, var(--brand) 85%, black);
+  --color-brand-700: color-mix(in oklab, var(--brand) 70%, black);
+  --color-coral-50: color-mix(in oklab, var(--accent) 7%, white);
+  --color-coral-100: color-mix(in oklab, var(--accent) 16%, white);
+  --color-coral-400: color-mix(in oklab, var(--accent) 80%, white);
+  --color-coral-500: var(--accent);
+  --color-coral-600: color-mix(in oklab, var(--accent) 86%, black);
+  --color-ink: var(--dark);
+  --color-body: color-mix(in oklab, var(--dark) 72%, white);
+  --color-line: color-mix(in oklab, var(--dark) 9%, white);
+  --color-soft: color-mix(in oklab, var(--brand) 3%, white);
 
   --shadow-card: 0 1px 2px rgb(10 22 51 / 0.04), 0 8px 24px -8px rgb(10 22 51 / 0.1);
   --shadow-lift: 0 30px 60px -20px rgb(10 22 51 / 0.25);
-  --shadow-cta: 0 10px 30px -8px rgb(255 106 44 / 0.55);
+  --shadow-cta: 0 10px 30px -8px color-mix(in oklab, var(--accent) 55%, transparent);
 }
 
 html { scroll-behavior: smooth; }
 body { background: #fff; color: var(--color-ink); }
-::selection { background: var(--color-brand-500); color: #fff; }
+::selection { background: var(--brand); color: #fff; }
 
 .text-gradient {
-  background: linear-gradient(95deg, var(--color-brand-500), #7c4dff 55%, var(--color-coral-500));
+  background: linear-gradient(95deg, var(--brand), color-mix(in oklab, var(--brand) 55%, var(--accent)) 55%, var(--accent));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 .dot-grid {
-  background-image: radial-gradient(rgb(10 22 51 / 0.09) 1px, transparent 1px);
+  background-image: radial-gradient(color-mix(in oklab, var(--dark) 10%, transparent) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 .dot-grid-light {

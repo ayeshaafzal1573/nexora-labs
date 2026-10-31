@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PROCESS, SERVICES, WORK } from "@/lib/content";
+import { BRAND } from "@/config/brand";
+import { PROCESS, SERVICES, WORK } from "@/config/content";
 import { Icon } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
 import { CaseCard, CtaBand, FaqList, ServiceCard } from "@/components/sections";
@@ -68,7 +69,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div className="mt-10 rounded-3xl bg-brand-50 p-6">
             <div className="font-display text-lg font-bold">Not sure what you need?</div>
             <p className="mt-1 text-body">Get an instant price range for your idea in under a minute.</p>
-            <Link href="/estimate" className="mt-4 inline-flex items-center gap-2 font-semibold text-brand-600">Open the cost estimator <Arrow /></Link>
+            {BRAND.features.estimator && <Link href="/estimate" className="mt-4 inline-flex items-center gap-2 font-semibold text-brand-600">Open the cost estimator <Arrow /></Link>}
           </div>
         </Reveal>
       </section>
@@ -88,10 +89,12 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-24">
-        <Heading eyebrow="Recent work" title="See it in action" />
-        <div className="mt-12 max-w-4xl"><CaseCard w={WORK[0]!} large /></div>
-      </section>
+      {BRAND.features.work && WORK[0] && (
+        <section className="mx-auto max-w-7xl px-5 py-24">
+          <Heading eyebrow="Recent work" title="See it in action" />
+          <div className="mt-12 max-w-4xl"><CaseCard w={WORK[0]} large /></div>
+        </section>
+      )}
 
       <section className="mx-auto max-w-4xl px-5 pb-10">
         <Heading center eyebrow="FAQ" title={`${s.title} — FAQs`} />

@@ -1,18 +1,11 @@
 /*
- * All marketing copy and pricing lives here so the site can be updated without touching components.
- * Prices are starting points used by the estimator — adjust them to your real rates.
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  CONTENT CONFIG — services, case studies, process, pricing, estimator rates and FAQs.
+ *  Brand name, colours, contact details and page text live in ./brand.ts.
+ * ─────────────────────────────────────────────────────────────────────────────
  */
 
 const u = (id: string, w = 1400) => `https://images.unsplash.com/${id}?w=${w}&q=75&auto=format&fit=crop`;
-
-export const SITE = {
-  name: "Nexora Labs",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://nexora-labs.vercel.app",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@nexoralabs.dev",
-  // International format without "+" or spaces, e.g. 923001234567. Empty hides the WhatsApp button.
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "",
-  tagline: "Apps, web platforms & AI products — designed, built and launched.",
-};
 
 export const IMG = {
   team: u("photo-1522202176988-66273c2fd55f"),

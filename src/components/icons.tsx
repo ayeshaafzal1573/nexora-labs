@@ -1,5 +1,5 @@
 import type { SVGProps } from "react";
-import type { IconName } from "@/lib/content";
+import type { IconName } from "@/config/content";
 
 const PATHS: Record<IconName | "check" | "arrow" | "star" | "shield" | "clock" | "chat" | "users" | "code" | "mail" | "x" | "menu" | "chevron", string> = {
   phone: "M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm4 17h2",

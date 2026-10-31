@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { SITE } from "@/lib/content";
+import { BRAND } from "@/config/brand";
 
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: "*", allow: "/" }, sitemap: `${SITE.url}/sitemap.xml` };
+  return { rules: { userAgent: "*", allow: "/" }, sitemap: `${BRAND.url}/sitemap.xml` };
 }

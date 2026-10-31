@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ESTIMATOR } from "@/lib/content";
+import { ESTIMATOR } from "@/config/content";
 import { calculateEstimate, money } from "@/lib/estimate";
 import { Icon } from "@/components/icons";
 import { cn } from "@/components/ui";
@@ -79,8 +79,8 @@ export function Estimator({ compact }: { compact?: boolean }) {
           <div className="pointer-events-none absolute -top-20 -right-20 size-56 rounded-full bg-brand-500/40 blur-3xl" />
           <div className="relative">
             <div className="text-sm font-semibold text-brand-200">Estimated investment</div>
-            <div className="mt-2 font-display text-4xl font-extrabold tracking-tight" aria-live="polite">
-              {money(est.low)} <span className="text-white/40">–</span> {money(est.high)}
+            <div className="mt-2 font-display text-3xl font-extrabold tracking-tight sm:text-4xl" aria-live="polite">
+              <span className="whitespace-nowrap">{money(est.low)}</span> <span className="text-white/40">–</span> <span className="whitespace-nowrap">{money(est.high)}</span>
             </div>
             <div className="mt-2 flex items-center gap-2 text-sm text-white/70"><Icon name="clock" className="size-4" /> {est.weeks[0]}–{est.weeks[1]} weeks</div>
             <ul className="mt-6 space-y-2 border-t border-white/10 pt-6 text-sm text-white/80">

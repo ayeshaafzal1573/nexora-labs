@@ -25,7 +25,12 @@ npm run dev
 | `RESEND_API_KEY`, `CONTACT_TO` | Deliver leads by email (free key at resend.com) |
 | `CONTACT_FROM` | Verified sender address, once your domain is set up in Resend |
 
-All copy, prices and estimator rates live in `src/lib/content.ts`.
+## White-label template
+The whole site is driven by two files, so it can be rebranded for any agency in minutes:
+- `src/config/brand.ts`: name, logo, three brand colours (the full palette is derived from them), heading font, contact details, currency, SEO, all page copy and section toggles.
+- `src/config/content.ts`: services, case studies, pricing, process, FAQs and estimator rates.
+
+See **[CUSTOMIZE.md](CUSTOMIZE.md)** for the step-by-step guide.
 
 ## License
 Proprietary — © 2026 Ayesha Afzal. All rights reserved.

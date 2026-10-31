@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { CaseStudy, Service } from "@/lib/content";
+import { BRAND } from "@/config/brand";
+import type { CaseStudy, Service } from "@/config/content";
 import { Icon } from "@/components/icons";
 import { Arrow, Button, Eyebrow } from "@/components/ui";
 
@@ -21,6 +22,7 @@ export function PageHero({ eyebrow, title, subtitle, children }: { eyebrow: stri
 }
 
 export function CtaBand() {
+  const { cta } = BRAND.copy;
   return (
     <section className="mx-auto max-w-7xl px-5 py-20">
       <div className="relative overflow-hidden rounded-[2.5rem] bg-navy-900 px-6 py-16 text-center sm:px-16 sm:py-20">
@@ -28,12 +30,12 @@ export function CtaBand() {
         <div className="pointer-events-none absolute -top-24 -left-24 size-80 rounded-full bg-brand-500/40 blur-3xl" />
         <div className="pointer-events-none absolute -right-24 -bottom-24 size-80 rounded-full bg-coral-500/30 blur-3xl" />
         <div className="relative">
-          <Eyebrow light>Free consultation</Eyebrow>
-          <h2 className="mx-auto mt-6 max-w-3xl font-display text-3xl leading-tight font-extrabold text-white sm:text-5xl">Ready to turn your idea into a product?</h2>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-white/70">Get a fixed-price proposal in 3 days. No commitment, no hard sell — just a clear plan.</p>
+          <Eyebrow light>{cta.eyebrow}</Eyebrow>
+          <h2 className="mx-auto mt-6 max-w-3xl font-display text-3xl leading-tight font-extrabold text-white sm:text-5xl">{cta.title}</h2>
+          <p className="mx-auto mt-5 max-w-xl text-lg text-white/70">{cta.subtitle}</p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <Button href="/contact" size="lg">Get my free quote <Arrow /></Button>
-            <Button href="/estimate" size="lg" variant="ghostLight">Estimate the cost</Button>
+            <Button href="/contact" size="lg">{cta.primary} <Arrow /></Button>
+            {BRAND.features.estimator && <Button href="/estimate" size="lg" variant="ghostLight">{cta.secondary}</Button>}
           </div>
         </div>
       </div>

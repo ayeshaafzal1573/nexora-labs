@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { BRAND } from "@/config/brand";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { WORK } from "@/lib/content";
+import { WORK } from "@/config/content";
 import { CtaBand } from "@/components/sections";
 import { Arrow, Button, Eyebrow, Tick } from "@/components/ui";
 
@@ -17,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
+  if (!BRAND.features.work) notFound();
   const { slug } = await params;
   const w = WORK.find((x) => x.slug === slug);
   if (!w) notFound();

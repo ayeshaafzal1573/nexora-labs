@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { INDUSTRIES, SERVICES } from "@/lib/content";
+import { INDUSTRIES, SERVICES } from "@/config/content";
 import { Icon } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
 import { CtaBand, PageHero, ServiceCard } from "@/components/sections";

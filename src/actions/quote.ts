@@ -1,7 +1,7 @@
 "use server";
 
 import { z } from "zod";
-import { SITE } from "@/lib/content";
+import { BRAND } from "@/config/brand";
 
 export type QuoteState = { ok: boolean; message: string } | null;
 
@@ -52,15 +52,15 @@ export async function submitQuote(_: QuoteState, formData: FormData): Promise<Qu
     fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: process.env.CONTACT_FROM ?? `${SITE.name} <onboarding@resend.dev>`, ...body }),
+      body: JSON.stringify({ from: process.env.CONTACT_FROM ?? `${BRAND.name} <onboarding@resend.dev>`, ...body }),
     });
   const res = await send({ to, reply_to: d.email, subject: `New lead: ${d.name} — ${d.service || "project"}`, text: lines });
-  if (!res.ok) return { ok: false, message: `Sorry, something went wrong. Please email us at ${SITE.email}.` };
+  if (!res.ok) return { ok: false, message: `Sorry, something went wrong. Please email us at ${BRAND.email}.` };
   // The auto-reply is a courtesy; a failure here should not fail the enquiry.
   await send({
     to: d.email,
-    subject: `We received your project details — ${SITE.name}`,
-    text: `Hi ${d.name.split(" ")[0]},\n\nThanks for reaching out! A product lead will review your project and reply within one business day with next steps and a time for your free strategy call.\n\n— ${SITE.name}`,
+    subject: `We received your project details — ${BRAND.name}`,
+    text: `Hi ${d.name.split(" ")[0]},\n\nThanks for reaching out! A product lead will review your project and reply within one business day with next steps and a time for your free strategy call.\n\n— ${BRAND.name}`,
   }).catch(() => undefined);
   return success;
 }

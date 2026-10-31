@@ -3,14 +3,14 @@
 import { useActionState, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { submitQuote } from "@/actions/quote";
-import { SERVICES } from "@/lib/content";
+import { BRAND } from "@/config/brand";
+import { SERVICES } from "@/config/content";
 import { calculateEstimate, money } from "@/lib/estimate";
 import { Icon } from "@/components/icons";
 import { cn } from "@/components/ui";
 
 const field = "w-full rounded-2xl border border-line bg-white px-4 py-3.5 text-ink placeholder:text-body/50 transition focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 focus:outline-none";
-const BUDGETS = ["Under $5k", "$5k – $15k", "$15k – $30k", "$30k – $60k", "$60k+"];
-const TIMELINES = ["ASAP", "1–3 months", "3–6 months", "Just exploring"];
+const { budgets: BUDGETS, timelines: TIMELINES, successSteps } = BRAND.copy.contact;
 
 function Pills({ name, options, value, onChange }: { name: string; options: string[]; value: string; onChange: (v: string) => void }) {
   return (
@@ -39,8 +39,8 @@ export function QuoteForm() {
 
   const [step, setStep] = useState(0);
   const [service, setService] = useState(initialService || SERVICES[0]!.title);
-  const [budget, setBudget] = useState(BUDGETS[1]!);
-  const [timeline, setTimeline] = useState(TIMELINES[1]!);
+  const [budget, setBudget] = useState(BUDGETS[Math.min(1, BUDGETS.length - 1)] ?? "");
+  const [timeline, setTimeline] = useState(TIMELINES[Math.min(1, TIMELINES.length - 1)] ?? "");
   const [details, setDetails] = useState("");
   const [state, action, pending] = useActionState(submitQuote, null);
 
@@ -51,7 +51,7 @@ export function QuoteForm() {
         <h3 className="mt-6 font-display text-3xl font-extrabold text-ink">Request received!</h3>
         <p className="mx-auto mt-3 max-w-sm text-body">{state.message}</p>
         <ol className="mx-auto mt-8 max-w-sm space-y-3 text-start text-sm">
-          {["We review your project details", "You get an email to book your free call", "Fixed-price proposal within 3 days"].map((x, i) => (
+          {successSteps.map((x, i) => (
             <li key={x} className="flex items-center gap-3"><span className="flex size-7 items-center justify-center rounded-full bg-navy-900 text-xs font-bold text-white">{i + 1}</span>{x}</li>
           ))}
         </ol>
