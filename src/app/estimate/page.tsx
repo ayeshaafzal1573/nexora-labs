@@ -4,7 +4,7 @@ import { BRAND } from "@/config/brand";
 import { Estimator } from "@/components/estimator";
 import { PageHero } from "@/components/sections";
 
-export const metadata: Metadata = { title: "App Cost Estimator", description: "Get an instant price range and timeline for your mobile app, web app or AI project." };
+export const metadata: Metadata = { alternates: { canonical: "/estimate" }, title: "App Cost Estimator", description: "Get an instant price range and timeline for your mobile app, web app or AI project." };
 
 export default function EstimatePage() {
   if (!BRAND.features.estimator) notFound();

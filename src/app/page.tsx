@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { BRAND } from "@/config/brand";
@@ -6,6 +7,8 @@ import { Icon } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
 import { CaseCard, CtaBand, FaqList, ServiceCard } from "@/components/sections";
 import { Arrow, Button, Eyebrow, Heading, Tick } from "@/components/ui";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   const { copy, features } = BRAND;

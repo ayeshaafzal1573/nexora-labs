@@ -5,7 +5,7 @@ import { Reveal } from "@/components/reveal";
 import { CtaBand, PageHero, ServiceCard } from "@/components/sections";
 import { Arrow, Button, Heading } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Services", description: "Mobile app, web, AI, UI/UX, e-commerce and MVP development services." };
+export const metadata: Metadata = { alternates: { canonical: "/services" }, title: "Services", description: "Mobile app, web, AI, UI/UX, e-commerce and MVP development services." };
 
 export default function Services() {
   return (

@@ -6,7 +6,7 @@ import { Icon } from "@/components/icons";
 import { CtaBand, PageHero } from "@/components/sections";
 import { Heading } from "@/components/ui";
 
-export const metadata: Metadata = { title: "About Us", description: BRAND.copy.about.subtitle };
+export const metadata: Metadata = { alternates: { canonical: "/about" }, title: "About Us", description: BRAND.copy.about.subtitle };
 
 const VALUE_ICONS = ["users", "chat", "spark", "shield"] as const;
 

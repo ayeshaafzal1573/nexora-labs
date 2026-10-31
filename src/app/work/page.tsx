@@ -5,7 +5,7 @@ import { WORK } from "@/config/content";
 import { Reveal } from "@/components/reveal";
 import { CaseCard, CtaBand, PageHero } from "@/components/sections";
 
-export const metadata: Metadata = { title: "Case Studies", description: `Apps, web platforms and AI products designed and built by ${BRAND.name}.` };
+export const metadata: Metadata = { alternates: { canonical: "/work" }, title: "Case Studies", description: `Apps, web platforms and AI products designed and built by ${BRAND.name}.` };
 
 export default function Work() {
   if (!BRAND.features.work) notFound();

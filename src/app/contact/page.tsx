@@ -5,7 +5,7 @@ import { Icon } from "@/components/icons";
 import { QuoteForm } from "@/components/quote-form";
 import { Eyebrow, Tick } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Get a Free Quote", description: "Tell us about your project and get a fixed-price proposal within 3 days." };
+export const metadata: Metadata = { alternates: { canonical: "/contact" }, title: "Get a Free Quote", description: "Tell us about your project and get a fixed-price proposal within 3 days." };
 
 export default function Contact() {
   const { contact } = BRAND.copy;

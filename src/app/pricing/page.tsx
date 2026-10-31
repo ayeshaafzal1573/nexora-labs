@@ -6,7 +6,7 @@ import { Icon } from "@/components/icons";
 import { CtaBand, PageHero } from "@/components/sections";
 import { Arrow, Button, Heading, Tick } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Pricing", description: "Transparent pricing for app, web and AI development: fixed projects, dedicated teams and care plans." };
+export const metadata: Metadata = { alternates: { canonical: "/pricing" }, title: "Pricing", description: "Transparent pricing for app, web and AI development: fixed projects, dedicated teams and care plans." };
 
 export default function Pricing() {
   if (!BRAND.features.pricing) notFound();

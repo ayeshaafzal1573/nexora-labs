@@ -32,7 +32,9 @@ export const BRAND = {
   headingFont: "jakarta" as "jakarta" | "sora" | "manrope" | "poppins" | "outfit",
 
   /* ── Contact ────────────────────────────────────────────────────────────── */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://nexora-labs.vercel.app",
+  // Your domain. On Vercel, the production domain is used automatically when this env var is not set.
+  url: (process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://nexora-labs.vercel.app")).replace(/\/$/, ""),
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@nexoralabs.dev",
   phone: "",
   // International format without "+" or spaces, e.g. 923001234567. Empty hides the WhatsApp button.
